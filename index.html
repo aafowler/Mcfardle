@@ -141,7 +141,7 @@ function route(){
 }
 // Clean links like /american-dad/ need the matching folders, so use them only on the real site.
 const cleanLinks=/(^|\.)mcfardle\.com$|^localhost$/.test(location.hostname);
-const linkFor=slug=>cleanLinks?(slug?'/'+slug+'/':'/'):(slug?'#'+slug:location.pathname);
+const linkFor=slug=>cleanLinks?(slug?'/'+slug:'/'):(slug?'#'+slug:location.pathname);
 const storageKeys={fg:'quahog-v1',cs:'stoolbend-v2',ad:'langley-v2'};
 function load(code){
  try {return JSON.parse(localStorage.getItem(storageKeys[code])) || {wins:[],round:null}}
@@ -406,5 +406,6 @@ setInterval(()=>{
   if(!show){if(homeDay!==dayNumber()) showHome()}
   else if(day!==dayNumber() && !practice) switchMode(false);
 },10000);
+</script>
 <script data-goatcounter="https://aafowler.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
